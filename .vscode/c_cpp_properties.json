@@ -5,7 +5,8 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "/opt/ros/humble/include/**",
-                "~/repository/unitree_ros2/cyclonedds_ws/install/unitree_api/include/**"
+                "~/repository/unitree_ros2/cyclonedds_ws/install/unitree_api/include/**",
+                "~/repository/unitree_go2_ws/src/base/go2w_twist_bridge/include/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

@@ -19,7 +19,7 @@ def generate_launch_description():
 
     model = DeclareLaunchArgument(
         name="urdf_path",
-        default_value=os.path.join(go2w_description_pkg, "urdf", "go2w_description.urdf")
+        default_value=os.path.join(go2w_description_pkg, "urdf", "go2w_description.urdf.xacro")
     )
 
     # 使用 xacro 读取 urdf 文件里面的内容
