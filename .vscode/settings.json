@@ -1,0 +1,9 @@
+{
+    "cmake.sourceDirectory": "/home/nubot/repository/unitree_go2_ws/src/helloworld/helloworld",
+    "python.autoComplete.extraPaths": [
+        "/home/nubot/repository/unitree_ros2/cyclonedds_ws/install/unitree_api/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/nubot/repository/unitree_ros2/cyclonedds_ws/install/unitree_api/local/lib/python3.10/dist-packages"
+    ]
+}
