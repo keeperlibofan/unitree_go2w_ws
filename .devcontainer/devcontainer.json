@@ -1,0 +1,46 @@
+{
+  "name": "Unitree Go2 Dev Container",
+  "image": "ros:humble-ros-base-jammy",
+  "runArgs": [
+    "--network=host",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp:unconfined",
+    "--security-opt=apparmor:unconfined",
+    "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
+    "--volume=/dev:/dev",
+    "--volume=${localEnv:HOME}/.Xauthority:/root/.Xauthority",
+    "--privileged",
+    "--ipc=host",
+    "--pid=host",
+    "--runtime=nvidia",
+    "--env=ROS_DOMAIN_ID=${localEnv:ROS_DOMAIN_ID:-0}",
+    "--env=RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+    "--env=DISPLAY=${localEnv:DISPLAY}",
+    "--env=CYCLONEDDS_URI=file:///workspace/.devcontainer/cyclonedds.xml"
+  ],
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "source=/dev/shm,target=/dev/shm,type=bind"
+  ],
+  
+  "postCreateCommand": "bash /workspace/.devcontainer/setup-cyclonedds.sh",
+  
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "ms-vscode.remote-containers",
+        "GitHub.copilot",
+        "ms-iot.vscode-ros"
+      ]
+    }
+  },
+
+  "forwardPorts": [8888],
+  "remoteUser": "root"
+}

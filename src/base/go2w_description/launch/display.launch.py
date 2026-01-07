@@ -39,9 +39,20 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('use_joint_state_publisher')),
     )
     
+    twist_bridge = Node(
+        package='go2w_twist_bridge',
+        executable='twist_bridge',
+    )
+    
+    driver = Node(
+        package='go2w_driver',
+        executable='driver',
+    )
     return LaunchDescription([
         use_joint_state_publisher,
         model,
+        twist_bridge,
+        driver,
         robot_state_publisher,
         joint_state_publisher,
     ])

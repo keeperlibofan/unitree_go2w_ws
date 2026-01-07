@@ -32,6 +32,14 @@ def generate_launch_description():
         )
     )
 
+    # 启动驱动节点
+    driver_node = Node(
+        package='go2w_driver',
+        executable='driver',
+        name='go2w_driver_node',
+        output='screen',
+    )
+
     # 启动 RViz2（条件启动）
     rviz2_node = Node(
         package='rviz2',
@@ -49,5 +57,6 @@ def generate_launch_description():
     return LaunchDescription([
         use_rviz,
         include_display,
+        driver_node,
         rviz2_node,
     ])

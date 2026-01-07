@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(unitree_go REQUIRED)
+find_package(nav_msgs REQUIRED)
 
 add_executable(driver src/driver.cpp)
 target_include_directories(driver PUBLIC
@@ -19,6 +20,7 @@ ament_target_dependencies(
   driver
   "rclcpp"
   "unitree_go"
+  "nav_msgs"
 )
 
 install(TARGETS driver

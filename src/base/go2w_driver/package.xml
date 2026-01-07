@@ -11,6 +11,7 @@
 
   <depend>rclcpp</depend>
   <depend>unitree_go</depend>
+  <depend>nav_msgs</depend>
   <!-- 只在运行时需要（如 launch 文件、Python 脚本） -->
   <exec_depend>ros2launch</exec_depend>
 
